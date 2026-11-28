@@ -1,0 +1,189 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f4;
+    color: #333;
+}
+
+/* Encabezado */
+
+header {
+    background: #165b38;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+/* Contenido principal */
+
+main {
+    width: 90%;
+    max-width: 650px;
+    margin: 25px auto;
+}
+
+section {
+    background: white;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px #00000012;
+}
+
+h2 {
+    color: #165b38;
+    margin-bottom: 20px;
+}
+
+section p {
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+/* Formularios */
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 15px;
+    background: white;
+    color: #333;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Botones */
+
+button {
+    width: 100%;
+    background: #165b38;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #10472b;
+}
+
+/* Participantes */
+
+.participante {
+    background: #f1f6f1;
+    color: #165b38;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.participante:hover {
+    background: #dcebdd;
+}
+
+/* Formulario de regalos */
+
+#seccion-regalos {
+    display: none;
+}
+
+#mensaje {
+    color: #165b38;
+    margin-bottom: 15px;
+}
+
+/* Consultar regalos */
+
+#buscar-participante {
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+/* Resultado de la consulta */
+
+#opciones:not(:empty) {
+    background: #f1f6f1;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+#opciones h3 {
+    color: #165b38;
+    margin-bottom: 15px;
+}
+
+#opciones p {
+    background: white;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    line-height: 1.5;
+}
+
+#opciones p:last-child {
+    margin-bottom: 0;
+}
+
+/* Opciones de regalo */
+
+.regalo {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.regalo h3 {
+    color: #165b38;
+    margin-bottom: 10px;
+}
+
+.regalo img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+#participantes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.participante {
+    margin: 0;
+    color: #165b38;
+}

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Amigo Secreto</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Amigo Secreto</h1>
+        <p>Encuentra las opciones de regalo</p>
+    </header>
+
+    <main>
+
+        <!-- AGREGAR PARTICIPANTES -->
+
+        <section>
+
+            <h2>Agregar participantes</h2>
+
+            <form id="form-participante">
+
+                <input
+                    type="text"
+                    id="nuevo-nombre"
+                    placeholder="Nombre del participante"
+                    required
+                >
+
+                <button type="submit">
+                    Agregar participante
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- LISTA DE PARTICIPANTES -->
+
+        <section>
+
+            <h2>Participantes</h2>
+
+            <p>
+                Selecciona tu nombre para ingresar tus regalos.
+            </p>
+
+            <div id="participantes"></div>
+
+        </section>
+
+
+        <!-- FORMULARIO DE REGALOS -->
+
+        <section id="seccion-regalos">
+
+            <h2>Mis opciones de regalo</h2>
+
+            <h3 id="mensaje"></h3>
+
+            <form id="form-regalos">
+
+                <input
+                    type="hidden"
+                    id="nombre-regalos"
+                >
+
+                <input
+                    type="text"
+                    id="regalo1"
+                    placeholder="Regalo 1"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="regalo2"
+                    placeholder="Regalo 2"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="regalo3"
+                    placeholder="Regalo 3"
+                    required
+                >
+
+                <button type="submit">
+                    Guardar mis regalos
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- CONSULTAR REGALOS -->
+
+        <section>
+
+            <h2>Consultar regalos</h2>
+
+            <p>
+                Busca a la persona que te tocó en el sorteo.
+            </p>
+
+            <select id="buscar-participante">
+
+                <option value="">
+                    Selecciona un participante
+                </option>
+
+            </select>
+
+            <button type="button" id="boton-consultar">
+                Ver regalos
+            </button>
+
+            <div id="opciones"></div>
+
+        </section>
+
+    </main>
+
+
+    <script type="module">
+
+        // IMPORTAR FIREBASE
+
+        import {
+            initializeApp
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            getDocs,
+            updateDoc,
+            doc
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+
+        // CONFIGURACIÓN FIREBASE
+
+        const firebaseConfig = {
+            apiKey: "TU_API_KEY",
+            authDomain: "secretfriends-5900e.firebaseapp.com",
+            projectId: "secretfriends-5900e",
+            storageBucket: "secretfriends-5900e.firebasestorage.app",
+            messagingSenderId: "729482373583",
+            appId: "1:729482373583:web:4f55328f602db4e4d24aba"
+        };
+
+
+        // INICIALIZAR FIREBASE
+
+        const app = initializeApp(firebaseConfig);
+
+        const db = getFirestore(app);
+
+
+        // REFERENCIAS HTML
+
+        const formularioParticipante =
+            document.getElementById("form-participante");
+
+        const formularioRegalos =
+            document.getElementById("form-regalos");
+
+        const seccionRegalos =
+            document.getElementById("seccion-regalos");
+
+        const lista =
+            document.getElementById("participantes");
+
+        const mensaje =
+            document.getElementById("mensaje");
+
+        const opciones =
+            document.getElementById("opciones");
+
+        const selectorBuscar =
+            document.getElementById("buscar-participante");
+
+
+        // PARTICIPANTE SELECCIONADO
+
+        let participanteSeleccionado = null;
+
+
+        // AGREGAR PARTICIPANTE
+
+        formularioParticipante.addEventListener(
+            "submit",
+            async (evento) => {
+
+                evento.preventDefault();
+
+                const nombre = document
+                    .getElementById("nuevo-nombre")
+                    .value.trim();
+
+                if (!nombre) {
+
+                    alert("Ingresa el nombre del participante.");
+
+                    return;
+                }
+
+                try {
+
+                    const consulta = await getDocs(
+                        collection(db, "participantes")
+                    );
+
+                    const existe = consulta.docs.some((documento) => {
+
+                        return documento.data().nombre
+                            .toLowerCase() === nombre.toLowerCase();
+
+                    });
+
+                    if (existe) {
+
+                        alert("Este participante ya está registrado.");
+
+                        return;
+                    }
+
+                    await addDoc(
+                        collection(db, "participantes"),
+                        {
+                            nombre: nombre,
+                            regalos: [],
+                            fecha: new Date()
+                        }
+                    );
+
+                    alert("Participante agregado correctamente.");
+
+                    formularioParticipante.reset();
+
+                    await cargarParticipantes();
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    alert("Error al agregar participante.");
+
+                }
+
+            }
+        );
+
+
+        // CARGAR PARTICIPANTES
+
+        async function cargarParticipantes() {
+
+            lista.innerHTML = "";
+
+            selectorBuscar.innerHTML = `
+                <option value="">
+                    Selecciona un participante
+                </option>
+            `;
+
+            try {
+
+                const consulta = await getDocs(
+                    collection(db, "participantes")
+                );
+
+                consulta.forEach((documento) => {
+
+                    const participante = documento.data();
+
+                    const nombre = participante.nombre;
+
+
+                    // BOTÓN DE PARTICIPANTE
+
+                    const boton = document.createElement("button");
+
+                    boton.type = "button";
+
+                    boton.className = "participante";
+
+                    boton.textContent = nombre;
+
+
+                    // SELECCIONAR PARTICIPANTE
+
+                    boton.addEventListener("click", () => {
+
+                        participanteSeleccionado = documento.id;
+
+                        document.getElementById(
+                            "nombre-regalos"
+                        ).value = nombre;
+
+                        mensaje.textContent =
+                            "Ingresa tus regalos, " + nombre;
+
+
+                        // CARGAR REGALOS ANTERIORES
+
+                        const regalos = participante.regalos || [];
+
+                        document.getElementById("regalo1").value =
+                            regalos[0] || "";
+
+                        document.getElementById("regalo2").value =
+                            regalos[1] || "";
+
+                        document.getElementById("regalo3").value =
+                            regalos[2] || "";
+
+
+                        // MOSTRAR FORMULARIO
+
+                        seccionRegalos.style.display = "block";
+
+                        seccionRegalos.scrollIntoView({
+                            behavior: "smooth"
+                        });
+
+                    });
+
+                    lista.appendChild(boton);
+
+
+                    // OPCIÓN PARA CONSULTAR REGALOS
+
+                    const opcion = document.createElement("option");
+
+                    opcion.value = documento.id;
+
+                    opcion.textContent = nombre;
+
+                    selectorBuscar.appendChild(opcion);
+
+                });
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert("No se pudieron cargar los participantes.");
+
+            }
+
+        }
+
+
+        // GUARDAR REGALOS
+
+        formularioRegalos.addEventListener(
+            "submit",
+            async (evento) => {
+
+                evento.preventDefault();
+
+                if (!participanteSeleccionado) {
+
+                    alert("Selecciona tu nombre primero.");
+
+                    return;
+
+                }
+
+                const regalo1 = document
+                    .getElementById("regalo1")
+                    .value.trim();
+
+                const regalo2 = document
+                    .getElementById("regalo2")
+                    .value.trim();
+
+                const regalo3 = document
+                    .getElementById("regalo3")
+                    .value.trim();
+
+
+                if (!regalo1 || !regalo2 || !regalo3) {
+
+                    alert("Completa tus tres opciones de regalo.");
+
+                    return;
+
+                }
+
+                try {
+
+                    await updateDoc(
+                        doc(
+                            db,
+                            "participantes",
+                            participanteSeleccionado
+                        ),
+                        {
+                            regalos: [
+                                regalo1,
+                                regalo2,
+                                regalo3
+                            ]
+                        }
+                    );
+
+                    alert("¡Tus regalos se guardaron correctamente!");
+
+                    formularioRegalos.reset();
+
+                    seccionRegalos.style.display = "none";
+
+                    participanteSeleccionado = null;
+
+                    opciones.innerHTML = "";
+
+                    await cargarParticipantes();
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    alert("No se pudieron guardar tus regalos.");
+
+                }
+
+            }
+        );
+
+
+        // CONSULTAR REGALOS
+
+        document.getElementById(
+            "boton-consultar"
+        ).addEventListener("click", async () => {
+
+            const id = selectorBuscar.value;
+
+            if (!id) {
+
+                alert("Selecciona a una persona.");
+
+                return;
+
+            }
+
+            opciones.innerHTML = "";
+
+            try {
+
+                const consulta = await getDocs(
+                    collection(db, "participantes")
+                );
+
+                const documento = consulta.docs.find(
+                    (item) => item.id === id
+                );
+
+                if (!documento) {
+
+                    opciones.textContent =
+                        "No se encontró el participante.";
+
+                    return;
+
+                }
+
+                const participante = documento.data();
+
+                const titulo = document.createElement("h3");
+
+                titulo.textContent =
+                    "Regalos de " + participante.nombre;
+
+                opciones.appendChild(titulo);
+
+
+                if (
+                    !participante.regalos ||
+                    participante.regalos.length === 0
+                ) {
+
+                    opciones.appendChild(
+                        document.createTextNode(
+                            "Todavía no ha ingresado sus regalos."
+                        )
+                    );
+
+                    return;
+
+                }
+
+                participante.regalos.forEach(
+                    (regalo, indice) => {
+
+                        const texto = document.createElement("p");
+
+                        texto.textContent =
+                            "Opción " + (indice + 1) + ": " + regalo;
+
+                        opciones.appendChild(texto);
+
+                    }
+                );
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert("Error al consultar los regalos.");
+
+            }
+
+        });
+
+
+        // INICIAR PÁGINA
+
+        cargarParticipantes();
+
+    </script>
+
+</body>
+</html>
