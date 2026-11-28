@@ -6,52 +6,60 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f4f7f4;
     color: #333;
+    background: linear-gradient(to bottom, #fdf8f3, #f6fff6);
 }
 
 /* Encabezado */
 
 header {
-    background: #165b38;
+    background: linear-gradient(135deg, #165b38, #1f7a4c, #b22222);
     color: white;
     text-align: center;
-    padding: 35px 15px;
+    padding: 45px 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-bottom: 5px solid #d4af37;
 }
 
 header h1 {
-    font-size: 30px;
-    margin-bottom: 10px;
+    font-size: 50px;
+    margin-bottom: 12px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
 }
 
 header p {
-    font-size: 16px;
+    font-size: 22px;
 }
 
 /* Contenido principal */
 
 main {
     width: 90%;
-    max-width: 650px;
-    margin: 25px auto;
+    max-width: 700px;
+    margin: 30px auto;
 }
 
 section {
     background: white;
-    padding: 20px;
+    padding: 22px;
     margin-bottom: 25px;
-    border-radius: 15px;
-    box-shadow: 0 3px 10px #00000012;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 2px solid #f0df9c;
 }
 
 h2 {
-    color: #165b38;
-    margin-bottom: 20px;
+    color: #b22222;
+    margin-bottom: 18px;
+    font-size: 30px;
+    border-left: 6px solid #165b38;
+    padding-left: 10px;
 }
 
 section p {
     margin-bottom: 15px;
     line-height: 1.5;
+    font-size: 17px;
 }
 
 /* Formularios */
@@ -66,13 +74,21 @@ input,
 textarea,
 select {
     width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
+    padding: 13px;
+    border: 2px solid #d9d9d9;
+    border-radius: 10px;
     font-size: 16px;
     margin-bottom: 15px;
-    background: white;
+    background: #fffdfb;
     color: #333;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #b22222;
+    box-shadow: 0 0 6px rgba(178, 34, 34, 0.2);
 }
 
 textarea {
@@ -83,34 +99,43 @@ textarea {
 
 button {
     width: 100%;
-    background: #165b38;
+    background: linear-gradient(135deg, #b22222, #d63c3c);
     color: white;
     border: none;
     padding: 14px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
 }
 
 button:hover {
-    background: #10472b;
+    background: linear-gradient(135deg, #8f1b1b, #b22222);
+    transform: scale(1.02);
 }
 
 /* Participantes */
 
+#participantes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
 .participante {
-    background: #f1f6f1;
+    background: linear-gradient(135deg, #f1fff1, #eef8ee);
     color: #165b38;
     padding: 15px;
-    margin-bottom: 10px;
-    border-radius: 8px;
+    margin: 0;
+    border-radius: 10px;
     cursor: pointer;
     font-weight: bold;
+    border: 2px solid #d8ebd8;
 }
 
 .participante:hover {
-    background: #dcebdd;
+    background: #dff3df;
 }
 
 /* Formulario de regalos */
@@ -122,27 +147,30 @@ button:hover {
 #mensaje {
     color: #165b38;
     margin-bottom: 15px;
+    font-size: 22px;
 }
 
 /* Consultar regalos */
 
 #buscar-participante {
-    margin-top: 5px;
+    margin-top: 8px;
     margin-bottom: 15px;
 }
 
-/* Resultado de la consulta */
+/* Resultado de consulta */
 
 #opciones:not(:empty) {
-    background: #f1f6f1;
-    padding: 15px;
-    border-radius: 10px;
+    background: #fff8ea;
+    padding: 18px;
+    border-radius: 12px;
     margin-top: 20px;
+    border: 2px dashed #d4af37;
 }
 
 #opciones h3 {
-    color: #165b38;
+    color: #b22222;
     margin-bottom: 15px;
+    font-size: 24px;
 }
 
 #opciones p {
@@ -151,39 +179,29 @@ button:hover {
     margin-bottom: 10px;
     border-radius: 8px;
     line-height: 1.5;
+    border-left: 5px solid #165b38;
 }
 
 #opciones p:last-child {
     margin-bottom: 0;
 }
 
-/* Opciones de regalo */
+/* Responsive */
 
-.regalo {
-    border: 1px solid #ddd;
-    padding: 15px;
-    border-radius: 10px;
-    margin-bottom: 15px;
-}
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 36px;
+    }
 
-.regalo h3 {
-    color: #165b38;
-    margin-bottom: 10px;
-}
+    header p {
+        font-size: 18px;
+    }
 
-.regalo img {
-    width: 100%;
-    max-height: 220px;
-    object-fit: contain;
-    margin-bottom: 10px;
-}
-#participantes {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-}
+    #participantes {
+        grid-template-columns: 1fr;
+    }
 
-.participante {
-    margin: 0;
-    color: #165b38;
+    h2 {
+        font-size: 24px;
+    }
 }
